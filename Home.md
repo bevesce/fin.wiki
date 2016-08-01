@@ -1,12 +1,12 @@
 ## Table of content
 
 ### Classes
-- [Money](Money)
-- [GroupedMoney](GroupedMoney)
-- [Transaction](Transaction)
-- [Transactions](Transactions)
-- [GroupedTransactions](GroupedTransactions)
+- TODO: [Money](Money)
+- TODO: [GroupedMoney](GroupedMoney)
+- TODO: [Transaction](Transaction)
+- TODO: [Transactions](Transactions)
+- TODO: [GroupedTransactions](GroupedTransactions)
 
 ### Other
-- [filter query](filter query)
-- [group keywords](group keywords)
+- TODO: [filter query](filter query)
+- TODO: [group keywords](group keywords)
