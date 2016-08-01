@@ -1,0 +1,11 @@
+- len
+- []
+- ==
+- str
+- +
+- -
+- append(other_transactions)
+- map(f)
+- filter(query)
+- sum()
+- group(key)
