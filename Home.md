@@ -1,6 +1,6 @@
 ## Table of content
 
-### Objects
+### Classes
 - [Money](Money)
 - [GroupedMoney](GroupedMoney)
 - [Transaction](Transaction)
