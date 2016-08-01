@@ -1,0 +1,14 @@
+- ==
+- +
+- len
+- []
+- get(key, value=None)
+- groups()
+- items()
+- values()
+- str
+- map(f)
+- filter(query)
+- sum()
+- group(key)
+- money()
