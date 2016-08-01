@@ -1,6 +1,7 @@
 # Table of content
 
-- Money
+- [Money](Money)
+- GroupedMoney
 - Transaction
 - Transactions
 - GroupedTransactions
