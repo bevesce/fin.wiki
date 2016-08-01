@@ -1,0 +1,11 @@
+- +
+- -
+- /
+- *
+- str
+- ==
+- <
+- >
+- convert(to_currency, date)
+- currencies
+- amount(currency)
