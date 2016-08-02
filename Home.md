@@ -13,7 +13,7 @@ transactions = Transactions("""
 
 ## Filter query
 
-You can filter transactions using `filter` method. You can filter using predicate function or using simple query language. Basic query expression can be either a tag or have this structure:
+You can filter transactions using `filter` method. You can do this using predicate function or using simple query language. Basic query expression can be either a tag or have this structure:
 
 ```
 <argument: keyword or tag> <operator> <value>
