@@ -1,6 +1,0 @@
-- and, or, not
-- ()
-- keywords: date, money, currency
-- tags
-- tags parameters
-- <, <=, =, !=, >=, =, ^=, *=, $=
