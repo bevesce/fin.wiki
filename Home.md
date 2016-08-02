@@ -1,32 +1,102 @@
-## Filter query
-
-- and, or, not
-- ()
-- keywords: date, money, currency
-- tags
-- tags parameters
-- <, <=, =, !=, >=, =, ^=, *=, $=
-
-## Group keywords
+# Filter & Group
 
 ```python
 from finanse import Transactions
 
 transactions = Transactions("""
 2015-12-01 entertainment 10€
-2016-01-01 food(lemons) 10€
-2016-01-01 food(cherries) 10€
+2016-01-01 food(lemons) 10zł
+2016-01-01 food(cherries) 20€
 2016-02-02 food(spiders) 10€
 """)
 ```
+
+## Filter query
+
+Basic query expression can be either a tag or have this structure:
+
+```
+<argument: keyword or tag> <operator> <value>
+```
+
+There are three keywords: `date`, `money` and `currency` and nine operators: `<`, `<=`, `=`, `!=`, `>=`, `=`, `^=`, `*=`, `$=`. Not every operator works with every keyword.
+
+Filtering by tag simply gives all transactions with given tag:
+
+```
+>>> print(transactions.filter('entertainment'))
+2015-12-01 entertainment 10,00 €
+```
+
+Using a tag as an argument actually queries this tags parameter:
+
+```
+>>> print(transactions.filter('food = cherries'))
+2016-01-01 food(cherries) 20,00 €
+```
+
+Operators `<`, `<=`, `=`, `!=`, `>=`, `=` work as you can expect. `^=` matches transactions with argument that starts with given value:
+```
+>>> print(transactions.filter('food ^= lem'))
+2016-01-01 food(lemons) 10,00 zł
+```
+
+`*=` matches transactions with argument that contains given value:
+```
+>>> print(transactions.filter('food *= r'))
+2016-01-01 food(cherries) 20,00 €
+2016-02-02 food(spiders) 10,00 €
+```
+
+and finally `$=` matches transactions with argument that ends with value:
+```
+>>> print(transactions.filter('food $= ders'))
+2016-02-02 food(spiders) 10,00 €
+```
+
+As you can expect `date` keyword queries transactions date, `money` queries amount of money and `currency` queries currencies used in the transaction.
+
+```
+>>> print(transactions.filter('date = 2016-01-01'))
+2016-01-01 food(lemons) 10,00 zł
+2016-01-01 food(cherries) 20,00 €
+
+>>> print(transactions.filter('money >= 20€'))
+2016-01-01 food(cherries) 20,00 €
+
+>>> print(transactions.filter('currency = zł'))
+2016-01-01 food(lemons) 10,00 zł
+```
+
+You can combine basic search expressions using logical operators: `and`, `or`, `not` and parentheses: `()`.
+```
+>>> print(transactions.filter('food and money = 10€'))
+2016-02-02 food(spiders) 10,00 €
+
+>>> print(transactions.filter('food = lemons or food = cherries'))
+2016-01-01 food(lemons) 10,00 zł
+2016-01-01 food(cherries) 10,00 €
+
+>>> print(transactions.filter('not food'))
+2015-12-01 entertainment 10,00 €
+
+>>> print(transactions.filter('not (food and money = 10€)'))
+2015-12-01 entertainment 10,00 €
+2016-01-01 food(lemons) 10,00 zł
+2016-01-01 food(cherries) 20,00 €
+```
+
+
+## Group keywords
+
 - **year**
 ```
 >>> print(transactions.group('year'))
 2015:
   2015-12-01 entertainment 10,00 €
 2016:
-  2016-01-01 food(lemons) 10,00 €
-  2016-01-01 food(cherries) 10,00 €
+  2016-01-01 food(lemons) 10,00 zł
+  2016-01-01 food(cherries) 20,00 €
   2016-02-02 food(spiders) 10,00 €
 ```
 
@@ -34,8 +104,8 @@ transactions = Transactions("""
 ```
 >>> print(transactions.group('month'))
 01:
-  2016-01-01 food(lemons) 10,00 €
-  2016-01-01 food(cherries) 10,00 €
+  2016-01-01 food(lemons) 10,00 zł
+  2016-01-01 food(cherries) 20,00 €
 02:
   2016-02-02 food(spiders) 10,00 €
 12:
@@ -47,8 +117,8 @@ transactions = Transactions("""
 >>> print(transactions.group('day'))
 01:
   2015-12-01 entertainment 10,00 €
-  2016-01-01 food(lemons) 10,00 €
-  2016-01-01 food(cherries) 10,00 €
+  2016-01-01 food(lemons) 10,00 zł
+  2016-01-01 food(cherries) 20,00 €
 02:
   2016-02-02 food(spiders) 10,00 €
 ```
@@ -57,8 +127,8 @@ transactions = Transactions("""
 ```
 >>> print(transactions.group('weekday'))
 Friday:
-  2016-01-01 food(lemons) 10,00 €
-  2016-01-01 food(cherries) 10,00 €
+  2016-01-01 food(lemons) 10,00 zł
+  2016-01-01 food(cherries) 20,00 €
 Tuesday:
   2015-12-01 entertainment 10,00 €
   2016-02-02 food(spiders) 10,00 €
@@ -70,8 +140,8 @@ Tuesday:
 2015-12:
   2015-12-01 entertainment 10,00 €
 2016-01:
-  2016-01-01 food(lemons) 10,00 €
-  2016-01-01 food(cherries) 10,00 €
+  2016-01-01 food(lemons) 10,00 zł
+  2016-01-01 food(cherries) 20,00 €
 2016-02:
   2016-02-02 food(spiders) 10,00 €
 ```
@@ -82,8 +152,8 @@ Tuesday:
 2015-12-01:
   2015-12-01 entertainment 10,00 €
 2016-01-01:
-  2016-01-01 food(lemons) 10,00 €
-  2016-01-01 food(cherries) 10,00 €
+  2016-01-01 food(lemons) 10,00 zł
+  2016-01-01 food(cherries) 20,00 €
 2016-02-02:
   2016-02-02 food(spiders) 10,00 €
 ```
@@ -97,8 +167,8 @@ Tuesday:
     2015-12-01 entertainment 10,00 €
 2016:
   01:
-    2016-01-01 food(lemons) 10,00 €
-    2016-01-01 food(cherries) 10,00 €
+    2016-01-01 food(lemons) 10,00 zł
+    2016-01-01 food(cherries) 20,00 €
   02:
     2016-02-02 food(spiders) 10,00 €
 ```
