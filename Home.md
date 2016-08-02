@@ -1,12 +1,18 @@
-## Table of content
+## Filter query
 
-### Classes
-- TODO: [Money](Money)
-- TODO: [GroupedMoney](GroupedMoney)
-- TODO: [Transaction](Transaction)
-- TODO: [Transactions](Transactions)
-- TODO: [GroupedTransactions](GroupedTransactions)
+- and, or, not
+- ()
+- keywords: date, money, currency
+- tags
+- tags parameters
+- <, <=, =, !=, >=, =, ^=, *=, $=
 
-### Other
-- TODO: [filter query](filter query)
-- TODO: [group keywords](group keywords)
+## Group keywords
+
+- year
+- month
+- day
+- weekday
+- year-month
+- year-month-day
+- date
