@@ -89,6 +89,8 @@ You can combine basic search expressions using logical operators: `and`, `or`, `
 
 ## Group keywords
 
+You can group transactions using `group` method. It works similary to `groupby` from `itertools`. To group you can use function that returns a *key*, but you can also use one of the keywords:
+
 - **year**
 ```
 >>> print(transactions.group('year'))
